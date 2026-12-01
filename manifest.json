@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.michalbencur.incus",
+  "name": "Incus",
+  "version": "1.0.0",
+  "author": "bencur",
+  "license": "MIT",
+  "description": "Create, start, pause, stop and remove Incus containers and virtual machines from the Omarchy bar.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "Panel.qml" },
+  "barWidget": {
+    "displayName": "Incus",
+    "description": "Manage Incus containers and virtual machines.",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": { "refreshIntervalSec": 30, "defaultCpu": 2, "defaultMemoryGiB": 2, "defaultDiskGiB": 20 },
+    "schema": [
+      { "key": "refreshIntervalSec", "type": "integer", "label": "Background refresh (seconds)", "min": 5, "max": 3600, "step": 5, "defaultValue": 30 },
+      { "key": "defaultCpu", "type": "integer", "label": "Default CPUs", "min": 1, "max": 256, "step": 1, "defaultValue": 2 },
+      { "key": "defaultMemoryGiB", "type": "integer", "label": "Default memory (GiB)", "min": 1, "max": 1024, "step": 1, "defaultValue": 2 },
+      { "key": "defaultDiskGiB", "type": "integer", "label": "Default disk (GiB)", "min": 1, "max": 10000, "step": 1, "defaultValue": 20 }
+    ]
+  }
+}
